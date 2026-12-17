@@ -8,6 +8,8 @@ You're welcome to make pull requests if you have something to contribute. I'm op
 
 ## Developing
 
+Use Node.js 24. If you use nvm, run `nvm install` and `nvm use` from the project root before installing dependencies.
+
 Once you've cloned this project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
 
 ```bash
