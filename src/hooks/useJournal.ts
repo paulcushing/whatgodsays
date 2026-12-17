@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useHydrated } from "./useHydrated";
 
 import {
   loadJournalEntries,
@@ -11,13 +12,9 @@ import {
 type AddEntryInput = { prompt: string; body: string; sourceTruthId?: string };
 
 export function useJournal() {
-  const [ready, setReady] = useState(false);
-  const [entries, setEntries] = useState<JournalEntry[]>([]);
-
-  useEffect(() => {
-    setEntries(loadJournalEntries());
-    setReady(true);
-  }, []);
+  const ready = useHydrated();
+  const [storedEntries, setEntries] = useState(loadJournalEntries);
+  const entries = ready ? storedEntries : [];
 
   const addEntry = useCallback(
     ({ prompt, body, sourceTruthId }: AddEntryInput) => {

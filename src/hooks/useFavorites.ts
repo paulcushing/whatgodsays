@@ -1,17 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { useHydrated } from "./useHydrated";
 
 import { loadFavoriteIds, saveFavoriteIds } from "@/storage/favorites";
 
-export function useFavorites() {
-  const [ready, setReady] = useState(false);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
+const emptyIds: string[] = [];
 
-  useEffect(() => {
-    setSavedIds(loadFavoriteIds());
-    setReady(true);
-  }, []);
+export function useFavorites() {
+  const ready = useHydrated();
+  const [storedSavedIds, setSavedIds] = useState(loadFavoriteIds);
+  const savedIds = ready ? storedSavedIds : emptyIds;
 
   const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
   const isSaved = useCallback((id: string) => savedSet.has(id), [savedSet]);

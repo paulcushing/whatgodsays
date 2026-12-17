@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useHydrated } from "./useHydrated";
 
 import {
   loadSettings,
@@ -8,15 +9,12 @@ import {
   setName as persistName,
   setPersonalize as persistPersonalize,
   type Gender,
-  type Settings,
 } from "@/storage/settings";
 
 export function useSettings() {
-  const [settings, setSettings] = useState<Settings | null>(null);
-
-  useEffect(() => {
-    setSettings(loadSettings());
-  }, []);
+  const ready = useHydrated();
+  const [storedSettings, setSettings] = useState(loadSettings);
+  const settings = ready ? storedSettings : null;
 
   const setPersonalize = useCallback((value: boolean) => {
     persistPersonalize(value);
@@ -42,7 +40,7 @@ export function useSettings() {
   }, []);
 
   return {
-    ready: settings !== null,
+    ready,
     settings,
     setPersonalize,
     setName,

@@ -7,8 +7,6 @@ import { TruthLibraryFilters } from "./TruthLibraryFilters";
 let root: Root | null = null;
 let container: HTMLDivElement | null = null;
 
-globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-
 function render(element: React.ReactElement) {
   container = document.createElement("div");
   document.body.appendChild(container);

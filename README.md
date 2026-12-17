@@ -23,3 +23,15 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Checking changes
+
+Run `npm ci` to install the locked dependencies. Run these checks before merging.
+Next.js 16 runs linting separately from the production build.
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```

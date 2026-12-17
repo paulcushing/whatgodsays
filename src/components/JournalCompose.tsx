@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export function JournalCompose({
   visible,
@@ -16,10 +16,6 @@ export function JournalCompose({
   onSave: (body: string) => void;
 }) {
   const [body, setBody] = useState(initialBody);
-
-  useEffect(() => {
-    if (visible) setBody(initialBody);
-  }, [visible, initialBody]);
 
   if (!visible) return null;
 
