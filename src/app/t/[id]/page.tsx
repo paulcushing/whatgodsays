@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import { bundledContent, getShareableTruthById } from "@/data/content";
 import TruthLinkScreen from "./TruthLinkScreen";
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
-}): Metadata {
-  const truth = getShareableTruthById(params.id, bundledContent);
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const truth = getShareableTruthById((await params).id, bundledContent);
 
   if (!truth) {
     return {
@@ -41,6 +41,6 @@ export function generateMetadata({
   };
 }
 
-export default function Page({ params }: { params: { id: string } }) {
-  return <TruthLinkScreen params={params} />;
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <TruthLinkScreen params={await params} />;
 }

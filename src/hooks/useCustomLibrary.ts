@@ -1,28 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
+import { useHydrated } from "./useHydrated";
 
 import type { Struggle, Truth } from "@/data/verseUtils";
 import {
   defaultCustomLibraryContent,
   loadCustomLibraryContent,
   saveCustomLibraryContent,
-  type CustomLibraryContent,
 } from "@/storage/customLibrary";
 
 type AddTruthInput = Omit<Truth, "id">;
 type AddStruggleInput = Omit<Struggle, "id">;
 
 export function useCustomLibrary() {
-  const [ready, setReady] = useState(false);
-  const [content, setContent] = useState<CustomLibraryContent>(
-    defaultCustomLibraryContent,
-  );
-
-  useEffect(() => {
-    setContent(loadCustomLibraryContent());
-    setReady(true);
-  }, []);
+  const ready = useHydrated();
+  const [storedContent, setContent] = useState(loadCustomLibraryContent);
+  const content = ready ? storedContent : defaultCustomLibraryContent;
 
   const addTruth = useCallback((truth: AddTruthInput) => {
     const nextTruth: Truth = { ...truth, id: `custom-truth-${Date.now()}` };

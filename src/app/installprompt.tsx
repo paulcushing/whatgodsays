@@ -1,29 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useHydrated } from "@/hooks/useHydrated";
 
 export default function InstallPrompt() {
-  const [isIOS, setIsIOS] = useState(false);
-  const [isStandalone, setIsStandalone] = useState(false);
-  const [dismissed, setDismissed] = useState(true);
+  const hydrated = useHydrated();
+  const [dismissed, setDismissed] = useState(
+    () => typeof window === "undefined" || localStorage.getItem("hideInstallPrompt") === "true",
+  );
 
-  useEffect(() => {
-    /* eslint-disable @typescript-eslint/no-explicit-any */
-    setIsIOS(
-      /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream
-    );
-    setIsStandalone(window.matchMedia("(display-mode: standalone)").matches);
-    setDismissed(localStorage.getItem("hideInstallPrompt") === "true");
-  }, []);
+  if (
+    !hydrated ||
+    dismissed ||
+    !/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    "MSStream" in window ||
+    window.matchMedia("(display-mode: standalone)").matches
+  ) {
+    return null;
+  }
 
   const dismiss = () => {
     localStorage.setItem("hideInstallPrompt", "true");
     setDismissed(true);
   };
-
-  if (!isIOS || isStandalone || dismissed) {
-    return null;
-  }
 
   return (
     <div

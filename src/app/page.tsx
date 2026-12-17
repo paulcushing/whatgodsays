@@ -194,6 +194,7 @@ export default function TodayScreen() {
       ) : null}
 
       <JournalCompose
+        key={compose ? "open" : "closed"}
         visible={compose !== null}
         prompt={compose?.prompt ?? ""}
         onCancel={() => setCompose(null)}
