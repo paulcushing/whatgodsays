@@ -22,7 +22,7 @@ export function TruthCard({
     <div className="relative overflow-hidden rounded-xl border border-borderSoft bg-surface px-[30px] pb-7 pt-14 shadow-card">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[132px] bg-gradient-to-b from-[rgba(126,148,173,0.35)] via-[rgba(230,236,243,0.8)] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[132px] bg-linear-to-b/srgb from-[rgba(126,148,173,0.35)] via-[rgba(230,236,243,0.8)] to-transparent"
       />
       <p className="mb-3 text-center text-[11px] font-bold uppercase tracking-[1.6px] text-accent">
         {eyebrow}
