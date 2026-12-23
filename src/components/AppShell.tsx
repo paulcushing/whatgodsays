@@ -11,7 +11,7 @@ export function AppShell({
 }) {
   return (
     <div className="relative isolate min-h-[100dvh] bg-page">
-      <div className="fixed inset-0 -z-10 bg-gradient-to-b from-page via-[#d8e2ee] to-[#aebed1]" />
+      <div className="fixed inset-0 -z-10 bg-linear-to-b/srgb from-page via-[#d8e2ee] to-[#aebed1]" />
       <div className="relative mx-auto min-h-[100dvh] w-full max-w-[480px]">
         <main className="px-6 pt-7 pb-[132px]">{children}</main>
       </div>
